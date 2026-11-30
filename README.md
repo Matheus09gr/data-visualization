@@ -12,7 +12,7 @@ Neste projeto, analiso os campeões do Campeonato Mundial de Rali (WRC) a partir
 
 O objetivo não foi apenas descobrir quem venceu mais, mas entender **quando os títulos se concentraram em poucos pilotos**, qual foi a relação entre **pilotos e fabricantes dos carros campeões** e como mudou a participação das **nacionalidades**.
 
-A seguir apresento as perguntas, os principais gráficos e minhas conclusões. **É possível entender os resultados diretamente neste README**, sem baixar o projeto ou executar nenhum código. O [Observatório WRC](https://matheus09gr.github.io/data-visualization/) permite explorar os dados com mais detalhes.
+A seguir apresento as perguntas, os principais gráficos e minhas conclusões. **É possível entender os resultados diretamente neste README**. O [Observatório WRC](https://matheus09gr.github.io/data-visualization/) permite explorar os dados com mais detalhes.
 
 ## Perguntas investigadas
 
