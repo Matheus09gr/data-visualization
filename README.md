@@ -1,111 +1,223 @@
-# Data Visualization
-### Projeto de Data Visualization | MBA em Engenharia de Dados
+# Projeto de Visualização de Dados — 50 anos de campeões do WRC
 
-**Observatório interativo:** [Acessar o site](https://matheus09gr.github.io/data-visualization/)  
-**Base de dados:** [wrc-winners-dataset.xlsx](./wrc-winners-dataset.xlsx)
+MBA em Engenharia de Dados | Data Visualization | Série histórica de 1977 a 2026
 
----
-
-## Sobre o projeto
-
-Neste projeto, analiso os campeões do Campeonato Mundial de Rali (WRC) a partir de uma base com **50 registros anuais, de 1977 a 2026**. Desenvolvi um observatório com gráficos e filtros para investigar como os títulos ficaram distribuídos ao longo do tempo.
-
-O objetivo não foi apenas descobrir quem venceu mais, mas entender **quando os títulos se concentraram em poucos pilotos**, qual foi a relação entre **pilotos e fabricantes dos carros campeões** e como mudou a participação das **nacionalidades**.
-
-A seguir apresento as perguntas, os principais gráficos e minhas conclusões. **É possível entender os resultados diretamente neste README**. O [Observatório WRC](https://matheus09gr.github.io/data-visualization/) permite explorar os dados com mais detalhes.
-
-## Perguntas investigadas
-
-1. **Como mudou a concentração de títulos entre pilotos e montadoras no WRC ao longo das décadas?**
-2. **Como mudou o domínio das nacionalidades dos campeões do WRC ao longo dos últimos 50 anos?**
-
-Para comparar períodos equivalentes, dividi a base em cinco intervalos de dez temporadas cada: 1977–1986, 1987–1996, 1997–2006, 2007–2016 e 2017–2026.
+**[Acessar o Observatório interativo](https://matheus09gr.github.io/data-visualization/)** · **[Consultar a base Excel](./wrc-winners-dataset.xlsx)**
 
 ---
 
-## 1. Concentração de títulos entre pilotos e montadoras
+## Fonte de dados e contexto do projeto
 
-### Os títulos ficaram mais concentrados ao longo do tempo?
+O projeto utiliza a planilha [wrc-winners-dataset.xlsx](./wrc-winners-dataset.xlsx), que reúne os pilotos vencedores por temporada, sua nacionalidade, a montadora e o modelo do carro utilizado.
 
-![Gráfico de barras comparando a participação percentual dos pilotos e fabricantes líderes em cada período de dez temporadas.](./observatorio-wrc/assets/concentracao-por-periodo.svg)
+O Campeonato Mundial de Rali (WRC) reúne competições disputadas em diferentes tipos de terreno. Neste trabalho, o foco está nos campeões de cada temporada, e não no resultado das corridas individuais.
 
-**O que encontrei:** no período **1977–1986**, o piloto mais vitorioso conquistou **2 dos 10 títulos (20%)**. Já em **2007–2016**, Sébastien Loeb ficou com **6 de 10 títulos (60%)**, enquanto os outros quatro foram conquistados por Sébastien Ogier. Ou seja, **apenas dois pilotos** dividiram todas as conquistas desse intervalo.
+O objetivo é investigar como a distribuição dos títulos mudou ao longo do tempo, verificando se as conquistas ficaram concentradas em poucos pilotos, fabricantes e nacionalidades ou se houve maior diversidade de campeões.
 
-A concentração também apareceu entre os fabricantes associados aos títulos de pilotos: em **2017–2026**, a Toyota esteve presente em **7 das 10 temporadas (70%)**.
+### Panorama geral da base
 
-| Período | Pilotos campeões diferentes | Fabricantes diferentes | Participação do piloto líder | Participação do fabricante líder |
+| Indicador | Quantidade |
+|:--|--:|
+| Registros anuais de campeões | **50** |
+| Pilotos campeões diferentes | **23** |
+| Fabricantes associados aos títulos | **12** |
+| Nacionalidades representadas | **10** |
+| Períodos de análise | **5** |
+
+Os números descrevem a base fornecida, incluindo os registros de 1977 e 1978 (FIA Cup for Rally Drivers) e o registro de 2026, cujo resultado oficial não foi validado externamente. Essas limitações são detalhadas ao final.
+
+### Problema analítico
+
+Saber quem possui mais títulos não é suficiente para compreender a história da competição. Um grande número de conquistas pode estar concentrado em um único piloto ou distribuído entre vários campeões. Da mesma forma, um país pode liderar em títulos sem apresentar a maior diversidade de pilotos vencedores.
+
+A análise busca distinguir esses comportamentos e identificar em quais períodos a concentração foi mais evidente.
+
+## Perguntas analíticas
+
+**Pergunta 1 — Concentração:** Como mudou a concentração de títulos entre pilotos e montadoras no WRC ao longo das décadas?
+
+**Pergunta 2 — Nacionalidades:** Como mudou o domínio das nacionalidades dos campeões do WRC ao longo dos últimos 50 anos?
+
+Para permitir comparações equivalentes, organizei os registros em cinco intervalos de dez temporadas: 1977–1986, 1987–1996, 1997–2006, 2007–2016 e 2017–2026. Utilizei intervalos de dez anos consecutivos a partir do primeiro registro, em vez de décadas convencionais do calendário.
+
+---
+
+## Resposta à pergunta 1 — Concentração de títulos entre pilotos e montadoras
+
+### Metodologia
+
+Utilizei duas medidas complementares:
+
+- **Diversidade de vencedores:** quantidade de pilotos diferentes e de fabricantes diferentes associados aos campeões de cada período. Um piloto que venceu várias temporadas é contado uma única vez nessa medida.
+- **Concentração dos títulos:** participação percentual do piloto e do fabricante com mais títulos associados em cada período.
+
+A participação do líder é calculada por:
+
+$$
+C_p = \frac{T_{\text{líder},p}}{N_p}\times 100
+$$
+
+Em que $T_{\text{líder},p}$ é o número de títulos do piloto líder ou de títulos associados ao fabricante líder no período $p$, e $N_p$ corresponde ao total de registros desse período (10).
+
+Por exemplo, entre 2007 e 2016, Sébastien Loeb conquistou seis dos dez títulos:
+
+$$
+C_{2007-2016}=\frac{6}{10}\times 100=60\%
+$$
+
+O cálculo é realizado separadamente para pilotos e fabricantes. Em caso de empate, utiliza-se a maior frequência individual, sem somar os líderes empatados.
+
+### Visualização 1 — Diversidade de pilotos e fabricantes
+
+![Barras agrupadas com o número de pilotos e fabricantes distintos por período.](./observatorio-wrc/assets/diversidade-pilotos-montadoras.svg)
+
+### Visualização 2 — Participação dos líderes
+
+![Participação percentual do piloto e do fabricante líderes por período de dez temporadas.](./observatorio-wrc/assets/concentracao-por-periodo.svg)
+
+### Resultados encontrados
+
+| Período | Pilotos distintos | Fabricantes distintos | Piloto líder | Fabricante líder |
 |:--|--:|--:|--:|--:|
-| 1977–1986 | 9 | 6 | 20% (2/10) | 20% (2/10) |
-| 1987–1996 | 6 | 4 | 30% (3/10) | 40% (4/10) |
-| 1997–2006 | 5 | 4 | 30% (3/10) | 30% (3/10) |
-| 2007–2016 | 2 | 2 | 60% (6/10) | 60% (6/10) |
-| 2017–2026 | 5 | 3 | 50% (5/10) | 70% (7/10) |
+| 1977–1986 | 9 | 6 | 2/10 (20%) | 2/10 (20%) |
+| 1987–1996 | 6 | 4 | 3/10 (30%) | 4/10 (40%) |
+| 1997–2006 | 5 | 4 | 3/10 (30%) | 3/10 (30%) |
+| 2007–2016 | 2 | 2 | 6/10 (60%) | 6/10 (60%) |
+| 2017–2026 | 5 | 3 | 5/10 (50%) | 7/10 (70%) |
 
-*Os percentuais medem a participação do líder em cada período de dez títulos. Quando há empate, mais de um piloto ou fabricante pode atingir a mesma participação máxima.*
+### Interpretação da primeira resposta
 
-### Muitos títulos significam muitos pilotos campeões?
+Entre 1977 e 1986, nove pilotos diferentes conquistaram os dez títulos da base. O piloto mais vitorioso do período, Walter Röhrl, conquistou apenas dois deles (20%).
 
-![Comparação horizontal entre o número de títulos associados a cada montadora e a quantidade de pilotos campeões diferentes.](./observatorio-wrc/assets/montadoras-e-pilotos.svg)
+A concentração aumentou nas décadas seguintes e chegou ao ponto mais evidente entre 2007 e 2016. Nesse intervalo, todos os títulos ficaram entre apenas dois pilotos: Sébastien Loeb, com seis conquistas, e Sébastien Ogier, com quatro. Os carros campeões também ficaram restritos a duas montadoras, Citroën e Volkswagen.
 
-Outro contraste que chamou minha atenção foi a diferença entre **Toyota e Citroën**. Na série histórica, a Toyota aparece associada a **11 títulos conquistados por sete pilotos diferentes**. A Citroën aparece com **nove títulos, todos conquistados por um único piloto: Sébastien Loeb**.
+No último período da base, 2017–2026, a diversidade voltou a crescer, passando de dois para cinco pilotos diferentes. Porém, a Toyota esteve associada a sete dos dez títulos (70%), indicando que a maior diversidade de pilotos não foi acompanhada de uma redução equivalente da concentração por fabricante.
 
-Isso mostra que a concentração não precisa ser observada somente pelo total de títulos. Fabricantes com muitas conquistas podem apresentar perfis bastante diferentes quando analisamos a quantidade de pilotos envolvidos.
+**Resposta:** a concentração dos títulos variou ao longo do tempo, atingindo um ponto de forte concentração entre pilotos em 2007–2016. No intervalo seguinte, o número de campeões diferentes aumentou, mas os títulos permaneceram concentrados em poucos fabricantes.
 
-**Minha conclusão sobre a primeira pergunta:** a distribuição dos títulos não foi uniforme ao longo das décadas. Houve um aumento expressivo da concentração em determinados períodos, especialmente em 2007–2016, mas também mudanças posteriores na diversidade de campeões. Por isso, considero importante observar tanto a participação dos líderes quanto o número de pilotos e fabricantes diferentes.
+### Justificativa das visualizações
 
----
+**Barras agrupadas — diversidade:** escolhi esse formato porque permite comparar diretamente duas contagens em uma mesma escala. A redução de nove para dois pilotos e a posterior recuperação para cinco ficam evidentes, sem exigir a leitura detalhada da tabela.
 
-## 2. Domínio das nacionalidades dos campeões
+**Barras agrupadas — participação:** o segundo gráfico complementa a contagem de vencedores ao mostrar quanto os líderes concentraram. A escala percentual de 0 a 100% facilita comparar períodos, e a apresentação dos valores absolutos na tabela esclarece o denominador dos percentuais.
 
-### Quais países concentraram os títulos?
+Os percentuais de pilotos e fabricantes não devem ser somados: o mesmo título pode estar associado às duas dimensões.
 
-![Gráfico de barras empilhadas com os títulos por nacionalidade em cada período, destacando França, Finlândia e demais países.](./observatorio-wrc/assets/nacionalidades-por-periodo.svg)
+### Análise complementar — Títulos e pilotos por fabricante
 
-O gráfico permite observar uma mudança importante na origem dos campeões. **A Finlândia conquistou cinco dos dez títulos** tanto em 1977–1986 quanto em 1997–2006. Em contrapartida, **entre 2007 e 2016, os dez títulos foram conquistados por pilotos franceses**.
+![Comparação de títulos associados aos fabricantes e pilotos campeões diferentes.](./observatorio-wrc/assets/montadoras-e-pilotos.svg)
 
-No período **2017–2026**, cinco nacionalidades diferentes aparecem na base. Isso demonstra uma diversificação em relação à década anterior, embora a França ainda tenha conquistado cinco dos dez títulos.
+A Toyota aparece associada a **11 títulos conquistados por sete pilotos diferentes**, enquanto a Citroën aparece com **nove títulos, todos de Sébastien Loeb**. Isso mostra que fabricantes com muitos títulos podem ter perfis de concentração bastante diferentes.
 
-### Mais títulos significam mais pilotos campeões de um país?
-
-| Nacionalidade | Títulos na base | Pilotos campeões diferentes | Fabricantes associados |
-|:--|--:|--:|--:|
-| França | 19 | 3 | 4 |
-| Finlândia | 16 | 8 | 7 |
-
-**O que encontrei:** a França lidera em títulos, mas eles estão distribuídos entre apenas **três pilotos**. A Finlândia tem **16 títulos com oito pilotos diferentes**. Assim, o país que mais venceu não é necessariamente aquele que teve a maior diversidade de campeões.
-
-**Minha conclusão sobre a segunda pergunta:** o domínio das nacionalidades mudou consideravelmente ao longo dos períodos. A concentração francesa entre 2007 e 2016 foi o caso mais evidente, mas a comparação com a Finlândia mostra por que o total de títulos, sozinho, não conta toda a história.
+**Justificativa:** as barras horizontais agrupadas permitem acomodar os nomes dos fabricantes e comparar, para cada um, o total de títulos e a diversidade de pilotos. Ambas as métricas usam a mesma escala de contagem, mas representam medidas distintas.
 
 ---
 
-## Conclusão geral
+## Resposta à pergunta 2 — Domínio das nacionalidades dos campeões
+
+### Metodologia
+
+Para analisar a nacionalidade dos campeões, utilizei a quantidade de nacionalidades diferentes em cada período e o número de títulos conquistados pelos pilotos de cada nacionalidade.
+
+A participação de uma nacionalidade $n$ no período $p$ é dada por:
+
+$$
+P_{n,p}=\frac{T_{n,p}}{N_p}\times100
+$$
+
+Em que $T_{n,p}$ corresponde ao número de registros de títulos de pilotos daquela nacionalidade e $N_p$ é o total de registros do período.
+
+Por exemplo, os pilotos franceses conquistaram todos os dez títulos entre 2007 e 2016:
+
+$$
+P_{\text{França},2007-2016}=\frac{10}{10}\times100=100\%
+$$
+
+No gráfico de composição, França e Finlândia aparecem separadamente por serem as duas nacionalidades mais frequentes na base. As demais foram agrupadas para facilitar a leitura. Essa simplificação não altera o total de títulos de cada período.
+
+### Visualização 3 — Diversidade de nacionalidades
+
+![Número de nacionalidades diferentes representadas entre os campeões a cada dez temporadas.](./observatorio-wrc/assets/diversidade-nacionalidades.svg)
+
+### Visualização 4 — Distribuição dos títulos por nacionalidade
+
+![Barras empilhadas com os títulos da França, Finlândia e demais nacionalidades por período.](./observatorio-wrc/assets/nacionalidades-por-periodo.svg)
+
+### Resultados encontrados
+
+| Período | Nacionalidades distintas | França | Finlândia | Demais nacionalidades |
+|:--|--:|--:|--:|--:|
+| 1977–1986 | 4 | 0 | 5 | 5 |
+| 1987–1996 | 5 | 1 | 4 | 5 |
+| 1997–2006 | 4 | 3 | 5 | 2 |
+| 2007–2016 | 1 | 10 | 0 | 0 |
+| 2017–2026 | 5 | 5 | 2 | 3 |
+
+Cada linha representa dez registros de campeões. Os valores de França, Finlândia e demais nacionalidades são quantidades de títulos e totalizam dez em cada período.
+
+### Interpretação da segunda resposta
+
+A Finlândia apresentou destaque nos primeiros períodos, conquistando cinco títulos entre 1977 e 1986, quatro entre 1987 e 1996 e outros cinco entre 1997 e 2006.
+
+A maior mudança ocorreu entre 2007 e 2016: todos os dez títulos foram conquistados por pilotos franceses. Nesse período, a quantidade de nacionalidades diferentes caiu para uma.
+
+Entre 2017 e 2026, a base voltou a apresentar cinco nacionalidades campeãs. A França manteve a maior participação, com cinco títulos, mas deixou de concentrar todas as conquistas.
+
+**Resposta:** o domínio passou de uma forte presença finlandesa nos primeiros períodos para uma concentração integral na França entre 2007 e 2016, seguida de uma diversificação das nacionalidades campeãs no período mais recente da base.
+
+### Justificativa das visualizações
+
+**Barras simples — diversidade:** a contagem de nacionalidades por período torna possível identificar rapidamente a redução da diversidade em 2007–2016 e sua recuperação no período seguinte.
+
+**Barras empilhadas — composição:** como todos os intervalos possuem dez registros, as barras têm o mesmo comprimento total. As cores mostram a participação de cada grupo no conjunto e evidenciam a mudança do domínio finlandês para o francês. O agrupamento das demais nacionalidades reduz o número de cores; o detalhamento completo está disponível no Observatório.
+
+### Análise complementar — Títulos e diversidade de pilotos por país
+
+| Nacionalidade | Títulos | Participação na base | Pilotos campeões distintos | Fabricantes associados |
+|:--|--:|--:|--:|--:|
+| França | 19 | 38% | 3 | 4 |
+| Finlândia | 16 | 32% | 8 | 7 |
+
+A França lidera em títulos, mas suas 19 conquistas estão distribuídas entre três pilotos. A Finlândia possui 16 títulos conquistados por oito pilotos diferentes. Juntas, as duas nacionalidades representam 35 dos 50 registros (70%).
+
+Esse resultado demonstra que o total de títulos e a diversidade de campeões oferecem perspectivas complementares sobre o domínio de um país.
+
+---
+
+## Visualizações complementares e Observatório
+
+Além dos cinco gráficos estáticos apresentados neste README, desenvolvi um [Observatório interativo](https://matheus09gr.github.io/data-visualization/) com nove visualizações, filtros por período, indicadores e dados de cada temporada.
+
+Outras formas de consultar a análise:
+
+- [Pilotos e montadoras — gráficos por período](https://matheus09gr.github.io/data-visualization/observatorio-wrc/v3-1.html#graficos)
+- [Nacionalidades — composição completa e linha do tempo histórica](https://matheus09gr.github.io/data-visualization/observatorio-wrc/v3-1.html#nacionalidades)
+- [Mapa de calor — cruzamento entre nacionalidades e fabricantes](https://matheus09gr.github.io/data-visualization/observatorio-wrc/v3-1.html#mapa-relacoes)
+
+A linha do tempo permite localizar cada título em sua sequência histórica, enquanto o mapa de calor facilita identificar combinações recorrentes entre nacionalidades e fabricantes. Essas visualizações complementam as respostas principais sem exigir a inclusão de todos os gráficos no README.
+
+## Limitações da análise
+
+- Cada registro representa um campeão por temporada, não o total de corridas disputadas ou vencidas. A análise descreve a distribuição dos títulos e não o desempenho de todos os competidores.
+- Os títulos associados às montadoras correspondem ao fabricante do carro do piloto campeão. Não são títulos oficiais do Campeonato Mundial de Construtores.
+- Os registros de 1977 e 1978 correspondem à FIA Cup for Rally Drivers, antecessora do campeonato mundial de pilotos iniciado em 1979. Foram mantidos para preservar o recorte da base.
+- O registro de 2026 foi mantido conforme os dados utilizados no projeto, sem validação independente do resultado oficial. A interpretação do último período depende da confirmação desse registro.
+- As nacionalidades são as registradas na base, incluindo a denominação histórica Alemanha Ocidental.
+- Os resultados são descritivos. Não permitem determinar se a nacionalidade do piloto, a montadora ou outros fatores causaram as conquistas.
+
+## Conclusão do projeto
 
 O que mais me chamou a atenção foi perceber que **quantidade de títulos e diversidade de vencedores não são a mesma coisa**.
 
-O caso de 2007–2016 resume bem essa diferença: dez temporadas, apenas dois pilotos campeões e uma única nacionalidade. Por outro lado, a comparação entre Toyota e Citroën, assim como entre França e Finlândia, mostra que um número elevado de conquistas pode estar concentrado em poucas pessoas ou distribuído entre vários campeões.
+O período de 2007 a 2016 sintetiza essa diferença: dez títulos, apenas dois pilotos campeões, dois fabricantes associados e uma única nacionalidade. No período seguinte, houve recuperação da diversidade de pilotos e países, embora os títulos associados aos fabricantes continuassem bastante concentrados.
 
-Essas comparações me ajudaram a ir além de uma classificação de vencedores e a construir uma análise sobre **concentração, continuidade e diversidade** no campeonato.
+As comparações entre Toyota e Citroën e entre França e Finlândia reforçam que uma classificação baseada apenas no total de títulos não é suficiente para compreender a distribuição das conquistas.
 
-Para explorar as nove visualizações, comparar outros períodos e consultar os campeões por temporada, acesse o **[Observatório WRC interativo](https://matheus09gr.github.io/data-visualization/)**.
+Com isso, as duas perguntas se complementam: a primeira evidencia mudanças na concentração entre pilotos e fabricantes; a segunda mostra como essa concentração se manifesta na origem dos campeões.
 
-## Dados e metodologia
+## Ferramentas utilizadas
 
-- **Base utilizada:** [wrc-winners-dataset.xlsx](./wrc-winners-dataset.xlsx), disponível na raiz do repositório.
-- **Recorte:** 50 registros anuais, de 1977 a 2026, conforme os dados usados no projeto.
-- **Unidade de análise:** um título de piloto por temporada, não vitórias em etapas individuais de rali.
-- **Fabricantes:** referem-se à marca do carro associado ao piloto campeão; **não** representam títulos oficiais do campeonato de construtores.
-- **Critério de contagem:** cada piloto é contado uma vez entre os campeões distintos de cada período, mesmo que tenha vencido várias temporadas. Um mesmo piloto pode aparecer em períodos diferentes.
-- **Participação do líder:** títulos do líder ÷ dez temporadas × 100.
-- **Cuidados com a interpretação:** os percentuais de pilotos e fabricantes são dimensões sobrepostas e não devem ser somados. Os gráficos descrevem associações e concentração, sem determinar a causa das conquistas.
-- **Limitações da base:** 1977 e 1978 correspondem à *FIA Cup for Rally Drivers*, antecessora do título de pilotos do WRC iniciado em 1979. O registro de 2026 foi mantido conforme a planilha utilizada, **sem validação externa do resultado oficial**. Portanto, os resultados devem ser lidos como uma análise da base fornecida.
-
-## Ferramentas e acesso
-
-O projeto utiliza uma base em Excel e um observatório desenvolvido com **HTML, CSS e JavaScript**, publicado com **GitHub Pages**. Os gráficos acima estão incorporados neste README para leitura imediata, enquanto o site disponibiliza filtros e detalhamento interativo.
-
-- [Abrir o Observatório](https://matheus09gr.github.io/data-visualization/)
-- [Consultar a base Excel](./wrc-winners-dataset.xlsx)
-- [Consultar os arquivos do Observatório](./observatorio-wrc/)
+Excel para a base de dados; HTML, CSS e JavaScript para as visualizações interativas; SVG para os gráficos estáticos apresentados neste README; GitHub e GitHub Pages para documentação e disponibilização do projeto.
 
 ---
 
@@ -120,3 +232,7 @@ Outro ponto crítico foi a legibilidade. Foram necessários ajustes sucessivos d
 Também tratei da responsividade como requisito de projeto. Como o Observatório não deveria funcionar bem apenas em desktop, adaptei os gráficos, os espaçamentos e os elementos de interação para garantir uma navegação fluida e a compreensão das informações em dispositivos móveis.
 
 Concluo que a maior dificuldade não esteve na criação dos gráficos em si, mas na mudança de perspectiva: avaliá-los do ponto de vista de alguém sem conhecimento prévio do WRC. O domínio dos dados favorece a análise, mas não garante, por si só, a capacidade de comunicá-los de forma acessível.
+
+---
+
+**[Acessar o Observatório completo](https://matheus09gr.github.io/data-visualization/)** · [Base Excel](./wrc-winners-dataset.xlsx) · [Arquivos do projeto](./observatorio-wrc/)
