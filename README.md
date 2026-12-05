@@ -221,7 +221,7 @@ Excel para a base de dados; HTML, CSS e JavaScript para as visualizações inter
 
 ---
 
-## Dificuldades apresentadas
+## Conclusões individuais 
 
 A principal dificuldade deste projeto foi traduzir em representações visuais claras um conjunto de dados que eu já dominava. Por conhecer bem a base, muitas informações me pareciam autoexplicativas, mas, ao longo da construção dos gráficos, percebi que essa familiaridade criava um viés: o que era evidente para mim não necessariamente seria para um público sem contato prévio com o tema.
 
